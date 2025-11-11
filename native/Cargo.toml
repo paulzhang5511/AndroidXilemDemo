@@ -1,7 +1,7 @@
 [package]
 name = "native"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [lib]
 name = "native"
@@ -9,13 +9,10 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # winit = "0.30.12"
-xilem = {git = "https://github.com/linebender/xilem.git", rev="6bb7bbd"}
-winit = {version = "0.30.12", features=["android-native-activity"]}
-android-activity = {version = "0.6.0"}
+eframe = { version = "0.33.0", default-features = false, features = ["wgpu", "android-native-activity", "default_fonts"] }
+egui-winit = { version = "0.33.0", default-features = false, features = ["clipboard", "links"] }
+egui_demo_lib = "0.33.0"
 log = "0.4"
 log-panics = { version = "2", features = ["with-backtrace"] }
 android_logger = "0.13"
-jni = "0.21"
-anyhow = "1.0.98"
-thiserror = "2.0.12"
-chrono = "0.4"
+wgpu = { version = "27.0.1" }
